@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supply Radar — AIESEC LC</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="radar-mark" aria-hidden="true">
+            <span class="radar-core"></span>
+          </div>
+          <div>
+            <h1>Supply Radar</h1>
+            <p class="subtitle">AIESEC Local Committee · Live Opportunity Feed</p>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary btn-refresh" id="refreshBtn" title="Reload CSV data">
+          Refresh
+        </button>
+      </header>
+
+      <!-- Loading State -->
+      <section id="loadingState" class="state-card" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="state-title">Scanning Supply Radar…</p>
+        <p class="state-text">Loading published IR_Public and Supply CSV feeds.</p>
+      </section>
+
+      <!-- Error State -->
+      <section id="errorState" class="state-card state-denied" hidden>
+        <div class="state-icon" aria-hidden="true">!</div>
+        <h2 class="state-title">Unable to Load Supply Data</h2>
+        <p class="state-text" id="errorMessage">An unexpected error occurred while loading CSV data.</p>
+        <p class="state-hint" id="errorHint">
+          Check that both published Google Sheets CSV links are set in <code>app.js</code> and publicly accessible.
+        </p>
+        <button type="button" class="btn-primary" id="retryBtn">Try Again</button>
+      </section>
+
+      <!-- Main Radar View -->
+      <main id="mainContent" hidden>
+        <!-- KPI Summary Bar -->
+        <section class="summary-bar" aria-label="Results summary">
+          <div class="kpi-card kpi-highlight">
+            <span class="kpi-label">Total Open Slots (Filtered)</span>
+            <span class="kpi-value" id="totalOpenSlots">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Matching Opportunities</span>
+            <span class="kpi-value" id="matchingCount">0</span>
+          </div>
+          <div class="legend-card">
+            <span class="legend-item">
+              <span class="fresh-dot fresh-green" aria-hidden="true"></span>
+              Updated ≤ 14d
+            </span>
+            <span class="legend-item">
+              <span class="fresh-dot fresh-red" aria-hidden="true"></span>
+              Older / Missing
+            </span>
+          </div>
+        </section>
+
+        <!-- Filters & Search -->
+        <section class="controls-panel" aria-label="Filters and search">
+          <div class="search-wrap">
+            <label for="searchInput" class="sr-only">Search project or role</label>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search project or role…"
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-btn" hidden aria-label="Clear search">
+              ×
+            </button>
+          </div>
+
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label for="productFilter">Product</label>
+              <select id="productFilter">
+                <option value="ALL">All Products</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="countryFilter">Country</label>
+              <select id="countryFilter">
+                <option value="ALL">All Countries</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="statusFilter">Status</label>
+              <select id="statusFilter">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" id="resetFiltersBtn" class="btn-secondary" hidden>
+                Reset Filters
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Empty Results -->
+        <section id="emptyState" class="state-card" hidden>
+          <p class="state-title">No matching opportunities</p>
+          <p class="state-text">Try adjusting your product, country, status, or search keyword.</p>
+          <button type="button" class="btn-secondary" id="emptyResetBtn">Clear all filters</button>
+        </section>
+
+        <!-- Result Cards Grid -->
+        <section id="cardsGrid" class="cards-grid" aria-label="Opportunity results"></section>
+      </main>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
