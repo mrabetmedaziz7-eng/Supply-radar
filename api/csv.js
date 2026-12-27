@@ -19,9 +19,20 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const upstream = await fetch(targetUrl, { redirect: 'follow' });
+    const upstream = await fetch(targetUrl, {
+      redirect: 'follow',
+      headers: {
+        'User-Agent': 'SupplyRadar/1.0',
+        Accept: 'text/csv,text/plain,*/*',
+      },
+    });
 
     if (!upstream.ok) {
+      console.error('Upstream CSV error', {
+        sheet,
+        status: upstream.status,
+        finalUrl: upstream.url || targetUrl,
+      });
       return res.status(502).json({
         error: `Upstream Google Sheets returned HTTP ${upstream.status}`,
       });
@@ -32,6 +43,12 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(csvText);
   } catch (err) {
+    console.error('Failed to fetch upstream CSV', {
+      sheet,
+      targetUrl,
+      error: err && err.message ? err.message : String(err),
+      cause: err && err.cause ? String(err.cause) : undefined,
+    });
     return res.status(502).json({
       error: 'Failed to fetch published CSV from Google Sheets.',
     });
