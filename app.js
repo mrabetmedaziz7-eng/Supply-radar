@@ -2,14 +2,12 @@
   'use strict';
 
   /**
-   * Replace these placeholders with your published Google Sheets CSV URLs
-   * (File -> Share -> Publish to web -> select sheet tab -> CSV).
+   * Fetches the two fixed published CSVs via the same-origin Vercel serverless
+   * function (/api/csv) to avoid browser CORS blocks on Google's redirect.
    */
   const CSV_URLS = {
-    IR_PUBLIC:
-      'https://docs.google.com/spreadsheets/d/e/2PACX-1vS1HFup2VJj8AynPIHFctWE2Ft3OJCgCawFbvvwasryjkcCiY1PMbsdTkmF8juCF5vqZxeKlfSeXKK3/pub?gid=157558908&single=true&output=csv',
-    SUPPLY:
-      'https://docs.google.com/spreadsheets/d/e/2PACX-1vS1HFup2VJj8AynPIHFctWE2Ft3OJCgCawFbvvwasryjkcCiY1PMbsdTkmF8juCF5vqZxeKlfSeXKK3/pub?gid=1757609689&single=true&output=csv',
+    IR_PUBLIC: '/api/csv?sheet=ir_public',
+    SUPPLY: '/api/csv?sheet=supply',
   };
 
   const FRESHNESS_DAYS = 14;
